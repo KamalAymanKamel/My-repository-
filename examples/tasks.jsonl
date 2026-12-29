@@ -1,0 +1,3 @@
+{"prompt":"Extract all email addresses as a JSON array: contact me at ahmed@example.com","task_type":"extraction","complexity":"simple"}
+{"prompt":"Translate 'Good morning, team' into Arabic","task_type":"translation","complexity":"simple"}
+{"prompt":"Explain the trade-offs of microservices vs a modular monolith","task_type":"architecture","complexity":"complex"}

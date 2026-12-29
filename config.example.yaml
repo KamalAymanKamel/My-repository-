@@ -1,0 +1,58 @@
+# Copy to model-router.yaml and edit freely. Model IDs and prices are examples,
+# verified against official docs on 2026-12-29; check provider pricing before production.
+settings:
+  max_tokens: 1200
+  temperature: null        # null avoids sending temperature to models that reject it
+  max_workers: 4
+  allow_cross_tier_fallback: true
+  planner_model: openai-balanced
+  synthesis_model: anthropic-balanced
+
+models:
+  openai-cheap:
+    provider: openai
+    model: ${OPENAI_CHEAP_MODEL:-gpt-6-luna}
+    tier: cheap
+    strengths: [classification, extraction, summarization, translation, simple_qa]
+    input_price_per_m: 0.10
+    output_price_per_m: 0.50
+
+  anthropic-cheap:
+    provider: anthropic
+    model: ${ANTHROPIC_CHEAP_MODEL:-claude-haiku-5-5}
+    tier: cheap
+    strengths: [classification, extraction, summarization, translation, writing]
+    input_price_per_m: 0.10
+    output_price_per_m: 0.50
+
+  openai-balanced:
+    provider: openai
+    model: ${OPENAI_BALANCED_MODEL:-gpt-6.1-terra}
+    tier: balanced
+    strengths: [general, writing, coding, summarization]
+    input_price_per_m: 1.00
+    output_price_per_m: 5.00
+
+  anthropic-balanced:
+    provider: anthropic
+    model: ${ANTHROPIC_BALANCED_MODEL:-claude-sonnet-5-6}
+    tier: balanced
+    strengths: [coding, reasoning, writing, architecture]
+    input_price_per_m: 2.00
+    output_price_per_m: 10.00
+
+  openai-premium:
+    provider: openai
+    model: ${OPENAI_PREMIUM_MODEL:-gpt-6.3-astra}
+    tier: premium
+    strengths: [reasoning, math, coding, architecture]
+    input_price_per_m: 8.00
+    output_price_per_m: 40.00
+
+  anthropic-premium:
+    provider: anthropic
+    model: ${ANTHROPIC_PREMIUM_MODEL:-claude-opus-5-6}
+    tier: premium
+    strengths: [coding, reasoning, architecture, writing]
+    input_price_per_m: 4.00
+    output_price_per_m: 20.00
